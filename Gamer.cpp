@@ -52,14 +52,16 @@ float NegativeNormalise(float a){
 
 struct Particle{
     Vector2 pos = {100,100};
-    Vector2 size = {2,2};
+    Vector2 size = {5,5};
     bool isAlive = true; // PARTICLE, IS REUSED IF TRUE
     int lifeTime = 70;
     int lifeCount = 0;
-    Color color = {240, 180, 0,150}; // INITIAL COLOR
-    Color color2 = {0,0,254,150}; // FINAL COLOR, AFFECTED BY BLEND FACTOR
+    Color color =   {240, 180, 0,150}; // INITIAL COLOR
+    Color color2 = {254,254,254,150}; // FINAL COLOR, AFFECTED BY BLEND FACTOR
+  
+   Color color3 = color2;
     long double opacityFactor = 0.0000001; // HOW QUICK THE PARTICLE DISSAPEAR, HIGHER = VERY QUICK
-    float blendFactor = 0.0001; // HOW SOON TO TURN INTO COLOR2, LOWER = GRAUAL AND HIGHER IS IMMEDIATE
+    float blendFactor = 0.000001; // HOW SOON TO TURN INTO COLOR2, LOWER = GRAUAL AND HIGHER IS IMMEDIATE
     
     
     public:
@@ -71,8 +73,9 @@ struct Particle{
     void DrawParticleIncrement(){
         
         DrawRectangle(pos.x,pos.y,size.x,size.y, color2);
+       // color2.r = NegativeNormalise( color2.r - (lifeCount * blendFactor));
         color2.g = NegativeNormalise( color2.g - (lifeCount * blendFactor));
-        
+        color2.b = NegativeNormalise( color2.b - (lifeCount * blendFactor));
         color2.a = NegativeNormalise(color2.a - lifeCount * opacityFactor );
 
     
@@ -141,14 +144,14 @@ struct Particle{
 class ParticleSystem{
     
     int numbParticles = 20000;
-    Vector2 force = {-0,-80}; // FORCE APPLIED TO PARTICLE X,Y
+    Vector2 force = {20,-80}; // FORCE APPLIED TO PARTICLE X,Y
     Particle *particles;//[numbParticles];
     Vector2 origin = {400,400};
     Vector2 calc = {0,0};
     
     Vector2 scatter = {60,60}; // HOW THE PARTICLES SCARTER FROM SPAWN POINT 
     int indx = 0;
-    float flow = 0.009; // RATE OF THE SIMULATION,, AFFECTS SCATTER
+    float flow = 0.01; // RATE OF THE SIMULATION,, AFFECTS SCATTER
     Vector2 forcePullPoint = force; // WIP
     Vector2 lifetimeRange = { 5,500}; // HOW LONG UNTIL A PARTICLE IS REUSED MIN , MAX
     
@@ -288,7 +291,7 @@ class UIBlock{
     void DrawUIBox(){
         DrawRectangleRec(box,color1);
         DrawRectangleRec(editBox,YELLOW);
-        DrawText(text.c_str(), box.x + box.width * 0.1, box.y + box.height * 0.5, 20, RED);
+        DrawText(text.c_str(), box.x + box.width * 0.1, box.y + box.height * 0.5, 20, YELLOW);
         
     }
     
